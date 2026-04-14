@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro e Anamnese - Drª Bruna Chianca</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+    <h2>Gestão Clínica</h2>
+    <a href="index.php">📊 Dashboard</a>
+    
+    <a href="pacientes.html">👥 Novo Cadastro</a>
+    
+    <a href="lista_pacientes.php">📋 Ver Prontuários</a>
+    
+    <a href="profissionais.php">🩺 Profissionais</a>
+    <a href="agendamentos.php">🗓️ Agendamentos</a>
+    <a href="estoque.php">💉 Estoque</a>
+<a href="financeiro.php">💰 Financeiro</a>
+    <a href="#">⚙️ Configurações</a>
+</nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Prontuário Digital de Harmonização</h1>
+            <p>Ficha de Anamnese Completa e Planejamento Clínico</p>
+        </header>
+
+        <form action="salvar_paciente.php" method="POST">
+            <div class="form-section">
+                <h3>1. Dados do Paciente</h3>
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" name="nome"
+                    placeholder="Nome Completo">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>CPF</label>
+                        <input type="text" name="cpf"
+                        placeholder="000.000.000-00">
+                    </div>
+                    <div class="form-group">
+                        <label>Data de Nascimento</label>
+                        <input type="date" name="data_nascimento">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>WhatsApp</label>
+                        <input type="text" name="whatsapp"
+                        placeholder="(00) 00000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label>Profissão</label>
+                        <input type="text" name="profissao"> 
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Endereço Completo</label>
+                    <input type="text" name="endereco"
+                    placeholder="Rua, número, bairro, cidade e CEP">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>2. Questionário de Saúde</h3>
+                
+                <div class="form-group">
+                    <label>Alergia a medicamentos, alimentos ou picada de inseto?</label>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="alergia" value="sim"> Sim</label>
+                        <label class="radio-option"><input type="radio" name="alergia" value="nao"> Não</label>
+                        <input type="text" name="alergias"
+                         placeholder="Especifique..." style="flex: 1; margin-left: 10px;">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Faz tratamento médico atual? Quais?</label>
+                        <textarea name="tratamento_atual"
+                         rows="2"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Alguma doença preexistente?</label>
+                        <textarea name="doenca_preexistente" 
+                        rows="2"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Já realizou algum procedimento anterior?</label>
+                        <div class="radio-group">
+                            <label class="radio-option"><input type="radio" name="proc_anterior" value="sim"> Sim</label>
+                            <label class="radio-option"><input type="radio" name="proc_anterior" value="nao"> Não</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Já teve contato com anestesia de dentista?</label>
+                        <div class="radio-group">
+                            <label class="radio-option"><input type="radio" name="anestesia_dentista" value="sim"> Sim</label>
+                            <label class="radio-option"><input type="radio" name="anestesia_dentista" value="nao"> Não</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Está grávida?</label>
+                        <div class="radio-group">
+                            <label class="radio-option"><input type="radio" name="gravida" value="sim"> Sim</label>
+                            <label class="radio-option"><input type="radio" name="gravida" value="nao"> Não</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Fuma ou bebe?</label>
+                        <div class="radio-group">
+                            <label class="radio-option"><input type="radio" name="fuma_bebe" value="sim"> Sim</label>
+                            <label class="radio-option"><input type="radio" name="fuma_bebe" value="nao"> Não</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Faz ou fez uso de Roacutan?</label>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="roacutan" value="sim"> Sim</label>
+                        <label class="radio-option"><input type="radio" name="roacutan" value="nao"> Não</label>
+                        <input type="text" placeholder="Há quanto tempo?" style="flex: 1; margin-left: 10px;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Já teve sintomas de herpes labial?</label>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="herpes" value="sim"> Sim</label>
+                        <label class="radio-option"><input type="radio" name="herpes" value="nao"> Não</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Possui preenchimentos anteriores ou aplicou PMMA?</label>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="pmma_preenchimento" value="sim"> Sim</label>
+                        <label class="radio-option"><input type="radio" name="pmma_preenchimento" value="nao"> Não</label>
+                        <input type="text" placeholder="Quais e onde?" style="flex: 1; margin-left: 10px;">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Já realizou alguma cirurgia facial?</label>
+                        <input type="text" name="cirurgia_facial"
+                         placeholder="Ex: Rinoplastia, Bichectomia...">
+                    </div>
+                    <div class="form-group" style="background: #fff5f5; border-radius: 5px; padding: 5px;">
+                        <label style="color: #c0392b;">Possui evento festivo nos próximos 30 dias?</label>
+                        <div class="radio-group">
+                            <label class="radio-option"><input type="radio" name="evento_festivo" value="sim"> Sim</label>
+                            <label class="radio-option"><input type="radio" name="evento_festivo" value="nao"> Não</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>3. Expectativa e Queixa Principal</h3>
+                <div class="form-group">
+                    <label>Qual a sua expectativa e queixa principal?</label>
+                    <textarea name="expectativa_queixa"
+                    rows="4" placeholder="Descreva detalhadamente o que deseja melhorar..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-section" style="border-left: 5px solid var(--accent-color);">
+                <h3>4. Avaliação Clínica e Planejamento Inicial</h3>
+                <div class="form-group">
+                    <label>Observações Técnicas (Assimetrias, flacidez, pontos de aplicação):</label>
+                    <textarea name="avaliacao_plano"
+                    rows="6" placeholder="Planejamento sugerido para o caso..."></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-salvar">Finalizar e Salvar Prontuário</button>
+        </form>
+    </main>
+
+</body>
+</html>

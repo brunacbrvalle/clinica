@@ -1,14 +1,17 @@
 <?php
+$servidor = "Junior";
+$servidor = "Bruna";
 $servidor = "localhost";
 $usuario  = "root";
 $senha    = "";
 $banco    = "clinica_bruna";
 
-$conn = new mysqli($servidor, $usuario, $senha, $banco);
-
 $id = $_GET['id'];
 $sql = "SELECT * FROM pacientes WHERE id = $id";
+
+$conn = new mysqli($servidor, $usuario, $senha, $banco);
 $resultado = $conn->query($sql);
+
 $p = $resultado->fetch_assoc();
 ?>
 

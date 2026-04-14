@@ -1,4 +1,4 @@
-# Plano de Desenvolvimento - Abas Profissionais, Agendamento, Configurações
+# Plano de Desenvolvimento - Sistema para consultório Odontologico
 
 ## ✅ Status Atual
 - [x] Dashboard, Pacientes, Estoque, Financeiro funcionais

@@ -80,6 +80,7 @@ $conn->close();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>👩‍⚕️ Profissionais | Dra. Bruna</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
     <style>
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; align-items: end; }
@@ -128,7 +129,13 @@ $conn->close();
             
             <div>
                 <label>Especialidade <span style="color:red">*</span></label>
-                <input type="text" name="especialidade" value="<?= htmlspecialchars($item_edit['especialidade'] ?? '') ?>" required>
+            
+                <select class="form-select" aria-label="Selecione uma especialidade">
+                    <option selected value="0"></option>
+                    <option value="1">Periodontista</option>
+                    <option value="2">Endodontista</option>
+                    <option value="3">Harmonização Facial</option>
+                </select>
             </div>
             
             <div>
